@@ -124,13 +124,11 @@ GPU execution performance is evaluated using the implemented CUDA matrix multipl
 
 The following screenshots document the experimental execution and CUDA performance results.
 
-### 7.1 Experiment Execution – Run 1
-
+###7.1 Experiment Execution – Run 1
 ![Experiment Run 1](screenshots/run1_output.png)
-
-### 7.2 Experiment Execution – Run 2
+###7.2 Experiment Execution – Run 2
 ![Experiment Run 2](screenshots/run2_output.png)
-### 7.3 Experiment Execution – Run 3
+###7.3 Experiment Execution – Run 3
 ![Experiment Run 3](screenshots/run3_output.png)
 
 ## 8. Performance Analysis
