@@ -45,15 +45,23 @@ The experiment focuses on matrix transpose, coalesced memory access, shared memo
 
 ### Part A: Matrix Transpose
 
-**Uncoalesced Memory Access**
-- Straightforward matrix transpose.
-- Demonstrates inefficient global memory access patterns.
+Two approaches are implemented:
 
-**Coalesced Memory Access**
-- Optimized global memory access patterns.
+**1. Uncoalesced Memory Access**
+
+- Implements straightforward matrix transpose.
+- Demonstrates inefficient global memory access patterns.
+- Helps understand the performance impact of uncoalesced memory transactions.
+
+**2. Coalesced Memory Access**
+
+- Uses optimized global memory access patterns.
 - Improves memory transaction efficiency.
+- Demonstrates the benefits of memory coalescing.
 
 ### Part B: Shared Memory Optimization
+
+Shared memory is used to optimize matrix transpose.
 
 Techniques include:
 
@@ -64,6 +72,8 @@ Techniques include:
 
 ### Part C: CUDA Matrix Multiplication
 
+CUDA parallelism is used to perform matrix multiplication.
+
 The implementation demonstrates:
 
 - Thread and block organization.
@@ -73,13 +83,17 @@ The implementation demonstrates:
 
 ## 5. Compilation and Execution
 
-Compile:
+### Compilation
+
+Compile the CUDA source file using NVIDIA CUDA Compiler:
 
 ```bash
 nvcc -O2 -o exp6.exe exp6.cu
 ```
 
-Execute:
+### Execution
+
+Run the generated executable:
 
 ```bash
 exp6.exe
@@ -87,12 +101,14 @@ exp6.exe
 
 ## 6. Experimental Results
 
+The experiment evaluates different CUDA memory optimization techniques and their impact on GPU execution performance.
+
 ### Matrix Transpose Performance
 
 | Implementation | Execution Time |
 |---|---|
-| Uncoalesced | Actual output to be added |
-| Coalesced | Actual output to be added |
+| Uncoalesced | Refer to execution output |
+| Coalesced | Refer to execution output |
 
 ### Shared Memory Optimization
 
@@ -102,25 +118,23 @@ The shared memory implementation demonstrates the benefits of tiled memory acces
 
 GPU execution performance is evaluated using the implemented CUDA matrix multiplication kernel.
 
-*Actual benchmark measurements will be added from the experiment output.*
+*Detailed benchmark measurements can be added using the recorded execution output.*
 
 ## 7. Output Screenshots
 
-### 7.1 GPU Detection and Experiment Execution
+The following screenshots document the experimental execution and CUDA performance results.
 
-![GPU Execution](screenshots/gpu_execution.png)
+### 7.1 Experiment Execution – Run 1
 
-### 7.2 Matrix Transpose Results
+![Experiment Run 1](screenshots/run1_output.png)
 
-![Matrix Transpose](screenshots/matrix_transpose.png)
+### 7.2 Experiment Execution – Run 2
 
-### 7.3 Shared Memory Optimization Results
+![Experiment Run 2](screenshots/run2_output.png)
 
-![Shared Memory](screenshots/shared_memory.png)
+### 7.3 Experiment Execution – Run 3
 
-### 7.4 Matrix Multiplication Results
-
-![Matrix Multiplication](screenshots/matrix_multiplication.png)
+![Experiment Run 3](screenshots/run3_output.png)
 
 ## 8. Performance Analysis
 
@@ -148,11 +162,11 @@ Overall, the experiment provides practical understanding of CUDA memory hierarch
 pgc-exp6/
 │
 ├── exp6.cu
+│
 ├── screenshots/
-│   ├── gpu_execution.png
-│   ├── matrix_transpose.png
-│   ├── shared_memory.png
-│   └── matrix_multiplication.png
+│   ├── run1_output.png
+│   ├── run2_output.png
+│   └── run3_output.png
 │
 ├── .gitignore
 └── README.md
@@ -160,5 +174,7 @@ pgc-exp6/
 
 ---
 
-**Parallel & GPU Computing Lab**  
-**Experiment 6 – CUDA Memory Optimization**
+**Course:** Parallel & GPU Computing Lab  
+**Experiment:** 6 – CUDA Memory Optimization  
+**Author:** Srushti  
+**GPU:** NVIDIA GeForce RTX 5060 Ti
