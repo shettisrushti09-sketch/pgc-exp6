@@ -1,86 +1,89 @@
 # Experiment 6: CUDA Memory Optimization
 
-## 1. Overview
+**Course:** Parallel & GPU Computing Lab  
+**Experiment No.:** 6  
+**Author:** Srushti  
+**GPU:** NVIDIA GeForce RTX 5060 Ti  
+**Compute Capability:** 12.0
 
-This experiment explores GPU memory optimization techniques using NVIDIA CUDA. It demonstrates how memory access patterns, shared memory utilization, and memory coalescing influence GPU performance.
+---
 
-The experiment implements and compares different CUDA approaches for matrix transpose and matrix multiplication using an NVIDIA GPU.
+## 1. Introduction
+
+GPU memory optimization plays an important role in improving the performance of parallel applications. This experiment explores different CUDA memory access techniques and their impact on GPU execution performance.
+
+The experiment focuses on matrix transpose, coalesced memory access, shared memory optimization, bank conflict avoidance, and CUDA matrix multiplication.
 
 ## 2. Objectives
 
-- Understand GPU global memory access patterns.
-- Compare coalesced and uncoalesced memory accesses.
+- Understand CUDA global memory access patterns.
+- Compare coalesced and uncoalesced memory access.
 - Implement matrix transpose using CUDA.
 - Optimize memory access using shared memory.
-- Understand and avoid shared memory bank conflicts.
-- Implement and benchmark CUDA matrix multiplication.
-- Analyze the impact of memory optimization on GPU performance.
+- Understand shared memory bank conflicts and padding.
+- Implement CUDA matrix multiplication.
+- Evaluate and compare GPU performance.
 
-## 3. Hardware and Software Requirements
+## 3. Hardware and Software Specifications
 
-### Hardware
+### Hardware Configuration
 
 | Component | Specification |
 |---|---|
 | GPU | NVIDIA GeForce RTX 5060 Ti |
 | Compute Capability | 12.0 |
+| Architecture | NVIDIA GPU |
 
-### Software
+### Software Requirements
 
-- NVIDIA CUDA Toolkit
-- NVIDIA CUDA Compiler (`nvcc`)
 - Microsoft Windows
+- NVIDIA CUDA Toolkit
+- NVIDIA CUDA Compiler (NVCC)
 - C/C++ development environment
 
-## 4. Experiment Implementation
+## 4. Implementation Details
 
 ### Part A: Matrix Transpose
 
-Matrix transpose is implemented using two different memory access approaches.
+Two approaches are implemented:
 
-**1. Uncoalesced Memory Access**
+**Uncoalesced Memory Access**
+- Uses a straightforward matrix transpose.
+- Demonstrates inefficient global memory access patterns.
 
-- Uses a straightforward transpose approach.
-- Results in inefficient global memory access patterns.
-- Demonstrates the performance limitations of uncoalesced memory operations.
-
-**2. Coalesced Memory Access**
-
+**Coalesced Memory Access**
 - Uses optimized memory access patterns.
-- Improves global memory transaction efficiency.
-- Demonstrates the benefits of memory coalescing.
+- Improves memory transaction efficiency.
 
 ### Part B: Shared Memory Optimization
 
-This section uses CUDA shared memory to optimize matrix transpose.
+Shared memory is used to optimize matrix transpose.
 
-Key techniques:
-
-- Loading matrix elements into shared memory.
-- Synchronizing threads using `__syncthreads()`.
-- Using tiled memory access.
-- Applying padding to shared memory tiles to reduce bank conflicts.
+Techniques include:
+- Shared memory tiling.
+- Thread synchronization using `__syncthreads()`.
+- Efficient global memory access.
+- Padding to reduce shared memory bank conflicts.
 
 ### Part C: CUDA Matrix Multiplication
 
-This section implements matrix multiplication using CUDA.
+CUDA parallelism is used to perform matrix multiplication.
 
 The implementation demonstrates:
-
-- Parallel execution using CUDA threads and blocks.
-- GPU computation using global memory.
-- Performance measurement of matrix multiplication.
-- Analysis of GPU execution time.
+- Thread and block organization.
+- Parallel computation on GPU.
+- Execution time measurement.
+- Performance evaluation.
 
 ## 5. Compilation and Execution
 
-Compile the CUDA program using:
+Compile the CUDA source file:
 
 ```bash
 nvcc -O2 -o exp6.exe exp6.cu
 ```
 
-Run the executable:
+Execute the program:
 
 ```bash
 exp6.exe
@@ -88,44 +91,64 @@ exp6.exe
 
 ## 6. Experimental Results
 
-The experiment evaluates the performance of different CUDA memory access techniques.
+### Matrix Transpose Performance
 
-### Matrix Transpose
-
-| Technique | Execution Time |
+| Implementation | Execution Time |
 |---|---|
-| Uncoalesced | Refer to execution output |
-| Coalesced | Refer to execution output |
+| Uncoalesced | Refer to actual output |
+| Coalesced | Refer to actual output |
 
 ### Shared Memory Optimization
 
-The shared memory implementation demonstrates how tiled memory access and padding can improve memory efficiency.
+The shared memory implementation demonstrates the benefits of tiled memory access and padding for reducing bank conflicts.
 
 ### Matrix Multiplication
 
-Execution performance is evaluated using the CUDA implementation.
+GPU execution performance is evaluated using the implemented CUDA matrix multiplication kernel.
 
-*Actual benchmark values will be documented from the experiment output.*
+*Actual execution measurements will be added from the experiment output.*
 
-## 7. Screenshots
+## 7. Output Screenshots
 
-The `screenshots/` directory contains the experimental execution outputs and performance results.
+The following screenshots document the experiment execution and performance measurements.
 
-Screenshots will be added here to document the implementation and experimental observations.
+### 7.1 GPU Detection and Experiment Execution
 
-## 8. Observations
+![GPU Detection and Execution](screenshots/gpu_execution.png)
 
-- Coalesced memory access improves global memory access efficiency.
-- Uncoalesced memory access can introduce unnecessary memory transactions.
-- Shared memory enables efficient data reuse between threads in a block.
-- Shared memory padding helps reduce bank conflicts.
-- CUDA performance depends on memory access patterns and GPU execution characteristics.
+### 7.2 Matrix Transpose Results
+
+![Matrix Transpose Results](screenshots/matrix_transpose.png)
+
+### 7.3 Shared Memory Optimization Results
+
+![Shared Memory Results](screenshots/shared_memory.png)
+
+### 7.4 Matrix Multiplication Results
+
+![Matrix Multiplication Results](screenshots/matrix_multiplication.png)
+
+*Replace these placeholder image paths with the actual screenshot filenames in the repository.*
+
+## 8. Performance Analysis
+
+The experiment demonstrates the importance of efficient GPU memory management.
+
+Key observations:
+
+1. Coalesced memory access improves global memory transaction efficiency.
+2. Uncoalesced memory access can reduce GPU performance.
+3. Shared memory allows threads to reuse data efficiently.
+4. Padding helps reduce shared memory bank conflicts.
+5. CUDA performance depends on both computation and memory access efficiency.
 
 ## 9. Conclusion
 
-This experiment demonstrates the importance of memory optimization in GPU programming using NVIDIA CUDA.
+This experiment demonstrates different CUDA memory optimization techniques using matrix transpose and matrix multiplication.
 
-Through matrix transpose and matrix multiplication, different memory access techniques were explored and compared. The experiment highlights how coalesced memory access, shared memory tiling, and bank conflict avoidance can contribute to improved GPU performance.
+The comparison of uncoalesced and coalesced memory access highlights the importance of efficient global memory transactions. Shared memory tiling and padding demonstrate how GPU memory behavior can be optimized to improve computational efficiency.
+
+Overall, the experiment provides practical understanding of CUDA memory hierarchy, memory coalescing, shared memory, and GPU performance optimization.
 
 ## 10. Repository Structure
 
@@ -134,12 +157,16 @@ pgc-exp6/
 │
 ├── exp6.cu
 ├── screenshots/
+│   ├── gpu_execution.png
+│   ├── matrix_transpose.png
+│   ├── shared_memory.png
+│   └── matrix_multiplication.png
+│
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-**Course:** Parallel & GPU Computing Lab  
-**Experiment:** 6 – CUDA Memory Optimization  
-**GPU:** NVIDIA GeForce RTX 5060 Ti
+**Parallel & GPU Computing Lab**  
+**Experiment 6 – CUDA Memory Optimization**
